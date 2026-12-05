@@ -18,11 +18,16 @@ Read-only by design: nothing is ever sent on the CAN bus.**
 *Methods of Digital Automation · M.Sc. Artificial Intelligence for Industrial Applications ·
 OTH Amberg-Weiden · Winter Semester 2026/27 · Team AGV-AVBD1*
 
+*Status: work in progress*
+
 </div>
 
 ---
 
-<p align="center"><img src="docs/dashboard.png" width="100%" alt="AGV Battery Monitor dashboard replaying a real BMS recording"></p>
+<p align="center"><img src="docs/banner.svg" width="100%" alt="Animated data path: BMS to CAN bus, Raspberry Pi, decoder, store and dashboard"></p>
+
+<p align="center"><img src="docs/dashboard-live.gif" width="100%" alt="The live dashboard while the simulated battery is discharging: state of charge, current, power and cell voltages update"></p>
+<p align="center"><em>The live dashboard (dark theme) with the built-in battery simulator.</em></p>
 
 ## TL;DR
 
@@ -78,6 +83,11 @@ was checked against bus recordings and against the values shown in the vendor's 
 One hardware lesson: with only the BMS and the Pi on the bus, the Pi must run in normal mode (not listen-only)
 with the 120 Ω termination on. Otherwise no node acknowledges the frames and the BMS repeats one frame without
 end. The software still never transmits a data frame.
+
+## Dashboard
+
+<p align="center"><img src="docs/dashboard.png" width="100%" alt="Dashboard in the light theme, replaying a real BMS recording"></p>
+<p align="center"><em>Light theme, replaying the included recording of the real battery.</em></p>
 
 ## Robustness
 
