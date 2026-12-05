@@ -1,0 +1,26 @@
+# AGV BMS dashboard in Docker (variant B).  Run on the Raspberry Pi, inside ~/bms:
+#
+#     docker compose -f web/docker-compose.yml up -d --build
+#
+# Dashboard:  http://<pi-address>:8080
+# can0 must be up on the Pi (500 kbit/s). network_mode: host lets the container see can0.
+# The data folder is mounted read-only, only so the dashboard can show "recording on/off".
+
+services:
+  bms-web:
+    build:
+      context: ..
+      dockerfile: web/Dockerfile
+    image: agv-bms-web:latest
+    container_name: agv-bms-web
+    network_mode: host
+    restart: unless-stopped          # starts by itself whenever the Pi / AGV boots
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp"]
+    volumes:
+      - ../data:/bms/data:ro
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "3" }

@@ -1,0 +1,6 @@
+# Not needed inside the image (keeps the build small and fast)
+venv
+data
+**/__pycache__
+*.zip
+web/sample

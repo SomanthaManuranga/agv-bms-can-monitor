@@ -1,0 +1,50 @@
+# Run on the Raspberry Pi of the AGV:
+#     mkdir -p data && docker compose up -d --build
+# Dashboard:  http://<pi-address>:8080   (e.g. http://team1.local:8080)
+#
+# can0 itself is configured on the Pi (systemd can0.service, 500 kbit/s).
+# network_mode: host lets the container see can0 - no extra privileges needed.
+
+services:
+  agv-monitor:
+    build: .
+    image: agv-monitor:latest
+    container_name: agv-monitor
+    network_mode: host
+    restart: unless-stopped          # starts automatically whenever the AGV / Pi boots
+    user: "${AGV_UID:-1000}:${AGV_GID:-1000}"   # normal user, not root (1000 = first user on the Pi)
+    read_only: true                  # the container cannot change its own files
+    cap_drop: [ALL]                  # no special Linux privileges
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp"]
+    environment:
+      AGV_SOURCE: socketcan          # socketcan | replay | simulate
+      AGV_CAN_CHANNEL: can0
+      AGV_PORT: "8080"
+      AGV_PUBLISH_HZ: "2"
+      AGV_HISTORY_MINUTES: "60"
+      AGV_RECORD_DIR: /data/recordings   # raw CAN log, one file per hour ("" = off)
+      AGV_RECORD_KEEP_DAYS: "14"
+      AGV_RECORD_MIN_FREE_MB: "1000"     # recording pauses before the SD card is full
+    volumes:
+      - ./data:/data
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "3" }
+
+  # Demo without the AGV: replays a real recording.
+  # Start with:  docker compose --profile demo up -d      ->  http://<address>:8081
+  agv-monitor-demo:
+    profiles: ["demo"]
+    build: .
+    image: agv-monitor:latest
+    container_name: agv-monitor-demo
+    ports: ["8081:8081"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp"]
+    environment:
+      AGV_SOURCE: replay
+      AGV_REPLAY_FILE: /app/sample-data/bms_2026-11-30_sample.log
+      AGV_PORT: "8081"

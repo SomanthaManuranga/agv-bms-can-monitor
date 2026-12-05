@@ -1,0 +1,120 @@
+VERSION "BMS CAN Parameter V1.09 - MDA Topic 1 AGV-AVBD1"
+
+NS_ :
+
+BS_:
+
+BU_: BMS PI
+
+BO_ 100 BMS_Fast: 8 BMS
+ SG_ FastCurrent : 0|16@1- (0.01,0) [-327.68|327.67] "A" PI
+ SG_ MaxDischargeCurrent : 16|8@1+ (1,0) [0|255] "A" PI
+ SG_ RelSOC_Fast : 24|8@1+ (1,0) [0|100] "%" PI
+ SG_ Sys_PrechargeOK : 32|1@1+ (1,0) [0|1] "" PI
+ SG_ Sys_DischargeFetDriven : 33|1@1+ (1,0) [0|1] "" PI
+ SG_ Sys_RecuperationAllowed : 34|1@1+ (1,0) [0|1] "" PI
+
+BO_ 369 BMS_Pack: 8 BMS
+ SG_ PackVoltage : 0|16@1+ (0.001,0) [0|65.535] "V" PI
+ SG_ Current : 16|16@1- (0.03125,0) [-1024|1024] "A" PI
+ SG_ FET_ChargePort : 32|1@1+ (1,0) [0|1] "" PI
+ SG_ FET_DischargePort : 33|1@1+ (1,0) [0|1] "" PI
+ SG_ MotorConnected : 34|1@1+ (1,0) [0|1] "" PI
+ SG_ ChargerConnected : 35|1@1+ (1,0) [0|1] "" PI
+ SG_ PrechargeSuccessful : 36|1@1+ (1,0) [0|1] "" PI
+
+BO_ 370 BMS_Status: 8 BMS
+ SG_ SystemStatus : 0|16@1+ (1,0) [0|65535] "" PI
+ SG_ RelSOC : 16|8@1+ (1,0) [0|100] "%" PI
+ SG_ PowerStatus : 24|8@1+ (1,0) [0|255] "" PI
+ SG_ RemainingCapacity : 32|16@1+ (0.01,0) [0|655.35] "Ah" PI
+ SG_ NominalCapacity : 48|16@1+ (1,0) [0|65535] "Ah" PI
+
+BO_ 371 BMS_CellsCoarse_1_8: 8 BMS
+ SG_ CellCoarse_1 : 0|8@1+ (0.03125,0) [0|8] "V" PI
+ SG_ CellCoarse_2 : 8|8@1+ (0.03125,0) [0|8] "V" PI
+ SG_ CellCoarse_3 : 16|8@1+ (0.03125,0) [0|8] "V" PI
+ SG_ CellCoarse_4 : 24|8@1+ (0.03125,0) [0|8] "V" PI
+ SG_ CellCoarse_5 : 32|8@1+ (0.03125,0) [0|8] "V" PI
+ SG_ CellCoarse_6 : 40|8@1+ (0.03125,0) [0|8] "V" PI
+ SG_ CellCoarse_7 : 48|8@1+ (0.03125,0) [0|8] "V" PI
+ SG_ CellCoarse_8 : 56|8@1+ (0.03125,0) [0|8] "V" PI
+
+BO_ 372 BMS_CellsCoarse_9_14: 8 BMS
+ SG_ CellCoarse_9 : 0|8@1+ (0.03125,0) [0|8] "V" PI
+ SG_ CellCoarse_10 : 8|8@1+ (0.03125,0) [0|8] "V" PI
+ SG_ CellCoarse_11 : 16|8@1+ (0.03125,0) [0|8] "V" PI
+ SG_ CellCoarse_12 : 24|8@1+ (0.03125,0) [0|8] "V" PI
+ SG_ CellCoarse_13 : 32|8@1+ (0.03125,0) [0|8] "V" PI
+ SG_ CellCoarse_14 : 40|8@1+ (0.03125,0) [0|8] "V" PI
+
+BO_ 374 BMS_VoltTemp: 8 BMS
+ SG_ Ubatt : 0|16@1+ (0.001,0) [0|65.535] "V" PI
+ SG_ Uklemme : 16|16@1+ (0.001,0) [0|65.535] "V" PI
+ SG_ TempPack : 32|16@1- (0.1,0) [-40|125] "degC" PI
+ SG_ TempAmbient : 48|16@1- (0.1,0) [-40|125] "degC" PI
+
+BO_ 380 BMS_Cells_1_4: 8 BMS
+ SG_ Cell_1 : 0|16@1+ (0.001,0) [0|5] "V" PI
+ SG_ Cell_2 : 16|16@1+ (0.001,0) [0|5] "V" PI
+ SG_ Cell_3 : 32|16@1+ (0.001,0) [0|5] "V" PI
+ SG_ Cell_4 : 48|16@1+ (0.001,0) [0|5] "V" PI
+
+BO_ 381 BMS_Cells_5_8: 8 BMS
+ SG_ Cell_5 : 0|16@1+ (0.001,0) [0|5] "V" PI
+ SG_ Cell_6 : 16|16@1+ (0.001,0) [0|5] "V" PI
+ SG_ Cell_7 : 32|16@1+ (0.001,0) [0|5] "V" PI
+ SG_ Cell_8 : 48|16@1+ (0.001,0) [0|5] "V" PI
+
+BO_ 382 BMS_Cells_9_12: 8 BMS
+ SG_ Cell_9 : 0|16@1+ (0.001,0) [0|5] "V" PI
+ SG_ Cell_10 : 16|16@1+ (0.001,0) [0|5] "V" PI
+ SG_ Cell_11 : 32|16@1+ (0.001,0) [0|5] "V" PI
+ SG_ Cell_12 : 48|16@1+ (0.001,0) [0|5] "V" PI
+
+BO_ 383 BMS_Cells_13_14_Current: 8 BMS
+ SG_ Cell_13 : 0|16@1+ (0.001,0) [0|5] "V" PI
+ SG_ Cell_14 : 16|16@1+ (0.001,0) [0|5] "V" PI
+ SG_ BQ_Current : 32|16@1- (0.001,0) [-32.768|32.767] "A" PI
+ SG_ EventCount : 48|16@1+ (1,0) [0|65535] "" PI
+
+BO_ 256 BMS_Info: 8 BMS
+ SG_ InfoCmd M : 0|8@1+ (1,0) [0|255] "" PI
+ SG_ Clock_Second m2 : 8|8@1+ (1,0) [0|59] "" PI
+ SG_ Clock_Minute m2 : 16|8@1+ (1,0) [0|59] "" PI
+ SG_ Clock_Hour m2 : 24|8@1+ (1,0) [0|23] "" PI
+ SG_ Clock_Day m2 : 40|8@1+ (1,0) [1|31] "" PI
+ SG_ Clock_Month m2 : 48|8@1+ (1,0) [1|12] "" PI
+ SG_ Clock_Year m2 : 56|8@1+ (1,2000) [2000|2255] "" PI
+ SG_ PIC_SW_Major m9 : 8|8@1+ (1,0) [0|255] "" PI
+ SG_ PIC_SW_Minor m9 : 16|8@1+ (1,0) [0|255] "" PI
+ SG_ ChargeCycles m9 : 24|16@1+ (0.1,0) [0|6553.5] "cycles" PI
+ SG_ Info09_B5 m9 : 40|8@1+ (1,0) [0|255] "" PI
+ SG_ MSP_SW_Major m20 : 8|8@1+ (1,0) [0|255] "" PI
+ SG_ MSP_SW_Minor m20 : 16|8@1+ (1,0) [0|255] "" PI
+ SG_ NumCellsSeries m20 : 24|8@1+ (1,0) [0|255] "" PI
+ SG_ Info17_Raw m23 : 8|56@1+ (1,0) [0|0] "" PI
+ SG_ Hours_Discharge m24 : 8|16@1+ (0.1,0) [0|6553.5] "h" PI
+ SG_ Hours_Charge m24 : 24|16@1+ (0.1,0) [0|6553.5] "h" PI
+ SG_ Hours_Idle m24 : 40|16@1+ (0.1,0) [0|6553.5] "h" PI
+ SG_ Info1B_Raw m27 : 8|56@1+ (1,0) [0|0] "" PI
+ SG_ Info25_Raw m37 : 8|56@1+ (1,0) [0|0] "" PI
+
+CM_ BO_ 100 "Sent every 50 ms. IDs 369-383 follow 10 ms after each ID 100.";
+CM_ SG_ 100 FastCurrent "Discharge = negative.";
+CM_ SG_ 369 Current "Discharge = negative.";
+CM_ SG_ 370 SystemStatus "Bitfield: 0x1 LADEN, 0x2 ENTLADEN, 0x4 IDLE_CHARGE, 0x8 PWROFF, 0x10 GOTOSLEEP, 0x20 WERKSTATT, 0x40 COLLISION, 0x80 IDLE_DISCHARGE, 0x100 POWER_ON, 0x200 RECUPERATE";
+CM_ SG_ 370 RemainingCapacity "Doc says 1 mAh/digit; verified on real data 24.11.2026: 10 mAh/digit (7131 -> 71.31 Ah = 59 % of 120 Ah).";
+CM_ SG_ 370 NominalCapacity "Verified on real data: 1 Ah/digit (raw 120 = 120 Ah).";
+CM_ SG_ 369 PackVoltage "Doc says 0.0078125 V/digit; verified on real data 24.11.2026: 1 mV/digit (0xAB43 = 43.843 V).";
+CM_ SG_ 383 BQ_Current "Discharge = negative.";
+CM_ SG_ 383 EventCount "Not in doc V1.09. Verified 30.11.2026: 0x0164 = 356 = Anzahl Ereignisse total (BatteryDataViewer Daten 2).";
+CM_ BO_ 256 "0x100 hex, sent by the BMS itself, multiplexed by byte 0. Mapping verified against BatteryDataViewer Daten 2 (30.11.2026). 0x15 = serial number (ASCII), 0x16 = type string (ASCII, e.g. 12S1P) - decoded in Python.";
+CM_ SG_ 256 ChargeCycles "Doc lists cycles under CMD 0x0A; real firmware sends them in CMD 0x09 bytes 3-4: 0x0222 = 54.6 cycles (viewer: 54.6).";
+CM_ SG_ 256 Hours_Discharge "CMD 0x18: 0x017C = 38.0 h (viewer Betriebsstd. DisChrg 38.0).";
+CM_ SG_ 256 Hours_Charge "CMD 0x18: 0x0016 = 2.2 h (viewer Betriebsstd. Charge 2.2).";
+CM_ SG_ 256 Hours_Idle "CMD 0x18: 0x7920 = 3100.8 h (viewer Betriebsstd. Idle ~3101).";
+CM_ SG_ 256 MSP_SW_Major "CMD 0x14: 02.08 = viewer Software-Version 02.08; byte 3 = 12 cells.";
+CM_ SG_ 256 Info17_Raw "Unknown, all zero in recordings - candidate for inhibit/fault bits (all inactive in viewer). Verify when a fault occurs.";
+CM_ SG_ 256 Info1B_Raw "Unknown, last byte 0x03 - candidate for MSP charge/discharge LEDs. To verify.";
+CM_ SG_ 256 Clock_Year "BMS real-time clock; appears not to be set correctly (year 2047).";

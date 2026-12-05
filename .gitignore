@@ -1,0 +1,20 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Recordings made on the AGV (large; a short sample is in agv-dashboard/sample-data)
+data/
+*.zip
+
+# Vendor documents, drivers and installers are not part of this repository
+*.docx
+*.exe
+*.msi
+
+# Editor / assistant state
+.claude/
+.vscode/
+.idea/
